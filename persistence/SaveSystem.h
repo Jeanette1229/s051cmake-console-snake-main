@@ -1,9 +1,8 @@
 #pragma once
 #include <string>
-#include "Snake.h"
-#include "Food.h"
-
-enum class GameState;
+#include "gameplay/Snake.h"
+#include "gameplay/Food.h"
+#include "core/StateMachine.h"
 
 class SaveSystem {
 public:

@@ -1,7 +1,7 @@
-#include "SaveSystem.h"
-#include "Game.h"
+#include "persistence/SaveSystem.h"
 #include <fstream>
 #include <sstream>
+#include <algorithm>
 
 static std::string DirectionToString(Direction direction) {
     switch (direction) {
@@ -28,23 +28,27 @@ static Direction StringToDirection(const std::string& text) {
 
 static std::string GameStateToString(GameState state) {
     switch (state) {
-    case GameState::Start:
-        return "Start";
+    case GameState::Menu:
+        return "Menu";
     case GameState::Running:
         return "Running";
     case GameState::Paused:
         return "Paused";
     case GameState::GameOver:
         return "GameOver";
+    case GameState::Exit:
+        return "Exit";
     }
-    return "Start";
+    return "Menu";
 }
 
 static GameState StringToGameState(const std::string& text) {
+    if (text == "Menu" || text == "Start") return GameState::Menu;
     if (text == "Running") return GameState::Running;
     if (text == "Paused") return GameState::Paused;
     if (text == "GameOver") return GameState::GameOver;
-    return GameState::Start;
+    if (text == "Exit") return GameState::Exit;
+    return GameState::Menu;
 }
 
 bool SaveSystem::Save(const std::string& path, const Snake& snake, const Food& food, int score, Direction direction, GameState state) {

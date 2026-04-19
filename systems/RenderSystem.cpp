@@ -1,5 +1,4 @@
-#include "Renderer.h"
-#include "Game.h"
+#include "systems/RenderSystem.h"
 #include <cstring>
 
 Renderer::Renderer()
@@ -137,8 +136,8 @@ void Renderer::DrawInfo(int score, GameState state, const std::string& statusMes
 
     std::wstring stateText = L"State: ";
     switch (state) {
-    case GameState::Start:
-        stateText += L"Ready";
+    case GameState::Menu:
+        stateText += L"Menu";
         break;
     case GameState::Running:
         stateText += L"Running";
@@ -148,6 +147,9 @@ void Renderer::DrawInfo(int score, GameState state, const std::string& statusMes
         break;
     case GameState::GameOver:
         stateText += L"GameOver";
+        break;
+    case GameState::Exit:
+        stateText += L"Exit";
         break;
     }
     DrawText(width_ + 4, 12, stateText, FOREGROUND_GREEN | FOREGROUND_INTENSITY);
